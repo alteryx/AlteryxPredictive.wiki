@@ -11,7 +11,7 @@ getWHRParams = function(config, plotPrefix = NULL){
     if (is.null(plotPrefix)) x else paste0(plotPrefix, ".", x)
   }
   whrParams <- c(
-    'inches', 'w', 'h', 'cm', 'cm.w', 'cm.h', 'tree.graph.resolution'
+    'inches', 'w', 'h', 'cm', 'cm.w', 'cm.h', 'graph.resolution'
   )
   # TODO: ERROR CHECKING
   # Ensure that config contains all required elements
