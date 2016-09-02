@@ -36,7 +36,7 @@ AlteryxGraph2 <- function(expr, config = NULL, plotPrefix = NULL){
   }
   if (inAlteryx()){
     whrParams <- getWHRParams(config, plotPrefix)
-    whr <- do.call(graphWHR, whrParams$whr)
+    whr <- do.call(AlteryxRDataX::graphWHR, whrParams$whr)
     AlteryxRDataX::AlteryxGraph(nOutput, width = whr[1], 
       height = whr[2], res = whr[3], pointsize = whrParams$pointsize
     )
