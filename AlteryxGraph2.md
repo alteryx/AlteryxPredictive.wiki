@@ -1,4 +1,4 @@
-Here are a few functions that can reduce the amount of code required to create plots in out predictive tools. Sticking to convention, `AlteryxGraph2` will call `AlteryxGraph` under the hood when called inside a macro.
+Here are a few functions that can reduce the amount of code required to create plots in the predictive tools. Sticking to convention, `AlteryxGraph2` will call `AlteryxGraph` under the hood when called inside a macro.
 
 
 ```r
