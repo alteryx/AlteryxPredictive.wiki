@@ -11,13 +11,13 @@ getWHRParams = function(config, plotPrefix = NULL){
     if (is.null(plotPrefix)) x else paste0(plotPrefix, ".", x)
   }
   whrParams <- c(
-    'inches', 'w', 'h', 'cm', 'cm.w', 'cm.h', 'graph.resolution'
+    'inches', 'in.w', 'in.h', 'cm.w', 'cm.h', 'graph.resolution'
   )
   # TODO: ERROR CHECKING
   # Ensure that config contains all required elements
   list(
     whr  = setNames(config[makeName(whrParams)], whrParams)
-    pointsize = config[makeName('pointsize')]
+    pointsize = config[[makeName('pointsize')]]
   )
 }
 
@@ -26,7 +26,7 @@ getWHRParams = function(config, plotPrefix = NULL){
 #' @param expr code generating a plot
 #' @param config list containing plot configuration
 #' @param plotPrefix prefix to use for the plot
-AlteryxGraph2 <- function(expr, config = NULL, plotPrefix = NULL){
+AlteryxGraph2 <- function(nOutput, expr, config = NULL, plotPrefix = NULL){
   print_ = function(expr){
     if (inherits(expr, 'ggplot')){
       print(expr)
@@ -36,7 +36,7 @@ AlteryxGraph2 <- function(expr, config = NULL, plotPrefix = NULL){
   }
   if (inAlteryx()){
     whrParams <- getWHRParams(config, plotPrefix)
-    whr <- do.call(AlteryxRDataX::graphWHR, whrParams$whr)
+    whr <- do.call(graphWHR2, whrParams$whr)
     AlteryxRDataX::AlteryxGraph(nOutput, width = whr[1], 
       height = whr[2], res = whr[3], pointsize = whrParams$pointsize
     )
